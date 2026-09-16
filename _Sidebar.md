@@ -1,4 +1,4 @@
-| [🇬🇧 English](https://github.com/Linux123123/uptaris/wiki/Home) | [🇱🇹 Lietuvių](https://github.com/Linux123123/uptaris/wiki/Home-lt-LT) |
+| [![en-US](https://flagcdn.com/24x18/us.png)](https://github.com/Linux123123/uptaris/wiki/Home) English | [![lt-LT](https://flagcdn.com/24x18/lt.png)](https://github.com/Linux123123/uptaris/wiki/Home-lt-LT) Lietuvių |
 | --- | --- |
 
 ***

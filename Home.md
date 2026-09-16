@@ -8,4 +8,4 @@ Documentation for Uptaris, an infrastructure monitoring application. Select a la
 
 ---
 
-[Home](https://github.com/Linux123123/uptaris/wiki/Home) · [Requirements and roles](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles) · [🇱🇹 Lietuviškai](https://github.com/Linux123123/uptaris/wiki/Home-lt-LT) · [Repository](https://github.com/Linux123123/uptaris)
+[Home](https://github.com/Linux123123/uptaris/wiki/Home) · [Requirements and roles](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles) · [![lt-LT](https://flagcdn.com/24x18/lt.png)](https://github.com/Linux123123/uptaris/wiki/Home-lt-LT) Lietuviškai · [Repository](https://github.com/Linux123123/uptaris)
