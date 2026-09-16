@@ -1,3 +1,5 @@
+# Funkciniai reikalavimai ir naudotojų rolės
+
 ## Neregistruotas naudotojas
 
 - Peržiūrėti viešą sistemos būsenos puslapį.
@@ -32,3 +34,7 @@
 - Peržiūrėti sistemos naudotojus.
 - Valdyti visų naudotojų serverius, monitorius ir incidentus.
 - Šalinti sistemos naudotojus.
+
+---
+
+[Pradžia](Pradžia) · [Reikalavimai ir rolės](Funkciniai-reikalavimai-ir-naudotojų-rolės) · [English](Functional-Requirements-and-User-Roles) · [Kodo saugykla](https://github.com/Linux123123/uptaris)
