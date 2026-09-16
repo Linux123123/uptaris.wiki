@@ -1,12 +1,11 @@
 # Uptaris Wiki
 
-Documentation for Uptaris, an infrastructure monitoring application.
+Documentation for Uptaris, an infrastructure monitoring application. Select a language from the sidebar.
 
 ## Pages
 
 - [Functional Requirements and User Roles](Functional-Requirements-and-User-Roles)
-- [Lietuviška versija](Pradžia)
 
 ---
 
-[Home](Home) · [Requirements and roles](Functional-Requirements-and-User-Roles) · [Lietuviškai](Pradžia) · [Repository](https://github.com/Linux123123/uptaris)
+[Home](https://github.com/Linux123123/uptaris/wiki/Home) · [Requirements and roles](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles) · [🇱🇹 Lietuviškai](https://github.com/Linux123123/uptaris/wiki/Home-lt-LT) · [Repository](https://github.com/Linux123123/uptaris)

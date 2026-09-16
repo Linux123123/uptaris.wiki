@@ -18,15 +18,9 @@
 ## Operatorius
 
 - Atlikti visas registruotam naudotojui prieinamas operacijas.
-- Pridėti serverius.
-- Redaguoti serverius.
-- Šalinti serverius.
-- Kurti serverių monitorius.
-- Redaguoti serverių monitorius.
-- Šalinti serverių monitorius.
-- Kurti monitorių incidentus.
-- Redaguoti monitorių incidentus.
-- Šalinti monitorių incidentus.
+- Pridėti, redaguoti ir šalinti serverius.
+- Kurti, redaguoti ir šalinti serverių monitorius.
+- Kurti, redaguoti ir šalinti monitorių incidentus.
 
 ## Administratorius
 
@@ -37,4 +31,4 @@
 
 ---
 
-[Pradžia](Pradžia) · [Reikalavimai ir rolės](Funkciniai-reikalavimai-ir-naudotojų-rolės) · [English](Functional-Requirements-and-User-Roles) · [Kodo saugykla](https://github.com/Linux123123/uptaris)
+[Pradžia](https://github.com/Linux123123/uptaris/wiki/Home-lt-LT) · [Reikalavimai ir rolės](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles-lt-LT) · [🇬🇧 English](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles) · [Kodo saugykla](https://github.com/Linux123123/uptaris)

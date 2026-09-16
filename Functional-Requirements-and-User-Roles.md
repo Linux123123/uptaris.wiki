@@ -31,4 +31,4 @@
 
 ---
 
-[Home](Home) · [Requirements and roles](Functional-Requirements-and-User-Roles) · [Lietuviškai](Funkciniai-reikalavimai-ir-naudotojų-rolės) · [Repository](https://github.com/Linux123123/uptaris)
+[Home](https://github.com/Linux123123/uptaris/wiki/Home) · [Requirements and roles](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles) · [🇱🇹 Lietuviškai](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles-lt-LT) · [Repository](https://github.com/Linux123123/uptaris)
