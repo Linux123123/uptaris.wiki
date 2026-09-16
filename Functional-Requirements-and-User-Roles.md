@@ -1,28 +1,44 @@
 # Functional Requirements and User Roles
 
-## Unregistered user
+## System purpose
+
+Project goal: build a system for monitoring status and availability of servers and services running on them.
+
+The system will consist of a web application and REST API. Users will be able to add servers they want to monitor and create monitors for them. Monitors will periodically check the availability of specified services using HTTP, TCP, ICMP, or other checking methods. When a service disruption is detected, the system will record an incident.
+
+Core domain objects:
+
+- **Server** — monitored server.
+- **Monitor** — availability check assigned to a server.
+- **Incident** — disruption recorded by a monitor.
+
+Objects are connected through relationships: one server can have many monitors, and one monitor can have many incidents.
+
+## Functional requirements
+
+### Unregistered user
 
 - View public system status page.
 - Register.
 - Sign in.
 
-## Registered user
+### Registered user
 
 - Sign out.
-- View own servers.
+- View available servers.
 - View server monitors.
 - View monitor incidents.
 - Filter and paginate server, monitor, and incident lists.
 - View dashboard with summarized server, monitor, and incident information.
 
-## Operator
+### Operator
 
-- Perform every registered-user action.
+- Perform every user action.
 - Add, edit, and delete servers.
 - Create, edit, and delete server monitors.
 - Create, edit, and delete monitor incidents.
 
-## Administrator
+### Administrator
 
 - Perform every operator action.
 - View system users.
@@ -31,4 +47,4 @@
 
 ---
 
-[Home](https://github.com/Linux123123/uptaris/wiki/Home) · [Requirements and roles](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles) · [![lt-LT](https://flagcdn.com/24x18/lt.png)](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles-lt-LT) Lietuviškai · [Repository](https://github.com/Linux123123/uptaris)
+[Home](https://github.com/Linux123123/uptaris/wiki/Home) · [Requirements and roles](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles) · [![lt-LT](https://flagcdn.com/24x18/lt.png) Lietuviškai](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles-lt-LT) · [Repository](https://github.com/Linux123123/uptaris)

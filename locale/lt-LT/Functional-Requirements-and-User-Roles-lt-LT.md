@@ -1,28 +1,44 @@
 # Funkciniai reikalavimai ir naudotojų rolės
 
-## Neregistruotas naudotojas
+## Sistemos paskirtis
+
+Projekto tikslas – sukurti sistemą, skirtą serverių ir juose veikiančių paslaugų būsenos bei pasiekiamumo stebėjimui.
+
+Sistemą sudarys internetinė aplikacija ir REST API. Naudotojas galės pridėti norimus stebėti serverius ir sukurti jiems monitorius. Monitoriai periodiškai tikrins nurodytų paslaugų pasiekiamumą naudojant HTTP, TCP, ICMP ar kitus patikros būdus. Aptikus paslaugos sutrikimą, sistemoje bus registruojamas incidentas.
+
+Pagrindiniai sistemos taikomosios srities objektai:
+
+- **Serveris** – stebimas serveris.
+- **Monitorius** – serveriui priskirta pasiekiamumo patikra.
+- **Incidentas** – monitoriaus užregistruotas sutrikimas.
+
+Objektai tarpusavyje susieti ryšiais: vienas serveris gali turėti daug monitorių, o vienas monitorius – daug incidentų.
+
+## Funkciniai reikalavimai
+
+### Neregistruotas naudotojas
 
 - Peržiūrėti viešą sistemos būsenos puslapį.
 - Užsiregistruoti.
 - Prisijungti prie sistemos.
 
-## Registruotas naudotojas
+### Registruotas naudotojas
 
 - Atsijungti nuo sistemos.
-- Peržiūrėti savo serverius.
+- Peržiūrėti prieinamus serverius.
 - Peržiūrėti serverių monitorius.
 - Peržiūrėti monitorių incidentus.
 - Filtruoti ir puslapiuoti serverių, monitorių bei incidentų sąrašus.
 - Peržiūrėti pagrindinį puslapį su apibendrinta serverių, monitorių ir incidentų informacija.
 
-## Operatorius
+### Operatorius
 
-- Atlikti visas registruotam naudotojui prieinamas operacijas.
+- Atlikti visas naudotojui prieinamas operacijas.
 - Pridėti, redaguoti ir šalinti serverius.
 - Kurti, redaguoti ir šalinti serverių monitorius.
 - Kurti, redaguoti ir šalinti monitorių incidentus.
 
-## Administratorius
+### Administratorius
 
 - Atlikti visas operatoriui prieinamas operacijas.
 - Peržiūrėti sistemos naudotojus.
@@ -31,4 +47,4 @@
 
 ---
 
-[Pradžia](https://github.com/Linux123123/uptaris/wiki/Home-lt-LT) · [Reikalavimai ir rolės](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles-lt-LT) · [![en-US](https://flagcdn.com/24x18/us.png)](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles) English · [Kodo saugykla](https://github.com/Linux123123/uptaris)
+[Pradžia](https://github.com/Linux123123/uptaris/wiki/Home-lt-LT) · [Reikalavimai ir rolės](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles-lt-LT) · [![en-US](https://flagcdn.com/24x18/us.png) English](https://github.com/Linux123123/uptaris/wiki/Functional-Requirements-and-User-Roles) · [Kodo saugykla](https://github.com/Linux123123/uptaris)
