@@ -4,7 +4,7 @@
 
 Project goal: build a system for monitoring status and availability of servers and services running on them.
 
-The system will consist of a web application and REST API. Users will be able to add servers they want to monitor and create monitors for them. Monitors will periodically check the availability of specified services using HTTP, TCP, ICMP, or other checking methods. When a service disruption is detected, the system will record an incident.
+The system consists of a web application and REST API. Operators add servers, describe HTTP, TCP, or ICMP monitors, and manually update status and record incidents. Automatic network checks and automatic incident recovery are outside the agreed scope. This is an explicit exception to the automatic checks described in the original project proposal.
 
 Core domain objects:
 

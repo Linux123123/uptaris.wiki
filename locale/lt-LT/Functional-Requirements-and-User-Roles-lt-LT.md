@@ -4,7 +4,7 @@
 
 Projekto tikslas – sukurti sistemą, skirtą serverių ir juose veikiančių paslaugų būsenos bei pasiekiamumo stebėjimui.
 
-Sistemą sudarys internetinė aplikacija ir REST API. Naudotojas galės pridėti norimus stebėti serverius ir sukurti jiems monitorius. Monitoriai periodiškai tikrins nurodytų paslaugų pasiekiamumą naudojant HTTP, TCP, ICMP ar kitus patikros būdus. Aptikus paslaugos sutrikimą, sistemoje bus registruojamas incidentas.
+Sistemą sudaro internetinė aplikacija ir REST API. Operatoriai prideda serverius, aprašo jų HTTP, TCP ar ICMP monitorius ir rankiniu būdu keičia būsenas bei registruoja incidentus. Automatinės tinklo patikros ir automatinis incidentų išsprendimas neįtraukti į suderintą apimtį. Tai pradiniame projekto apraše numatytų automatinių patikrų išimtis.
 
 Pagrindiniai sistemos taikomosios srities objektai:
 
