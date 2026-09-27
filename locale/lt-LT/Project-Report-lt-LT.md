@@ -7,7 +7,7 @@
 
 ### 1.1. Sistemos paskirtis
 
-Uptaris skirta serverių, paslaugų tikrinimo ir incidentų tvarkymui vienoje vietoje. Operatorius gali pasirinkti serverį, peržiūrėti jo monitorius ir susijusių sutrikimų istoriją. Serverių ir monitorių būsenos atnaujinamos rankiniu būdu.
+Uptaris skirta serverių, paslaugų tikrinimo ir incidentų tvarkymui vienoje vietoje. Operatorius gali pasirinkti serverį, peržiūrėti jo monitorius ir susijusių sutrikimų istoriją.
 
 Trys pagrindiniai objektai sudaro hierarchiją: 
 - Vienas serveris turi daug monitorių
