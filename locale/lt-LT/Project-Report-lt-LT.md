@@ -7,9 +7,15 @@
 
 ### 1.1. Sistemos paskirtis
 
-Uptaris skirta serverių duomenims, paslaugų patikrų aprašams ir incidentams tvarkyti vienoje vietoje. Operatorius gali pasirinkti serverį, peržiūrėti jo monitorius ir susijusių sutrikimų istoriją. Serverių ir monitorių būsenos atnaujinamos rankiniu būdu.
+Uptaris skirta serverių, paslaugų tikrinimo ir incidentų tvarkymui vienoje vietoje. Operatorius gali pasirinkti serverį, peržiūrėti jo monitorius ir susijusių sutrikimų istoriją. Serverių ir monitorių būsenos atnaujinamos rankiniu būdu.
 
-Trys pagrindiniai objektai sudaro hierarchiją: vienas serveris turi daug monitorių, o vienas monitorius – daug incidentų. Serverio įraše saugomas adresas, operacinė sistema ir būsena. Monitorius aprašo patikros tipą, tikslinį adresą, intervalą ir laukiamą rezultatą. Incidento įraše nurodomas sutrikimas, svarbumas, būsena, pradžios ir išsprendimo laikas.
+Trys pagrindiniai objektai sudaro hierarchiją: 
+- Vienas serveris turi daug monitorių
+- Vienas monitorius – daug incidentų. 
+
+Serverio įraše saugomas adresas, operacinė sistema ir būsena.
+Monitorius aprašo patikros tipą, tikslinį adresą, intervalą ir laukiamą rezultatą.
+Incidento įraše nurodomas sutrikimas, svarbumas, būsena, pradžios ir pabaigos laikas.
 
 ### 1.2. Funkciniai reikalavimai
 
@@ -20,19 +26,20 @@ Trys pagrindiniai objektai sudaro hierarchiją: vienas serveris turi daug monito
 | Operatorius | Kurti, peržiūrėti, redaguoti ir šalinti savo serverius, monitorius bei incidentus. |
 | Administratorius | Valdyti visus išteklius, peržiūrėti naudotojus, keisti jų roles ir šalinti paskyras. |
 
-Serverių, monitorių ir incidentų sąrašai filtruojami ir skaidomi į puslapius. Iš objekto peržiūros galima pereiti prie susijusių objektų. Valdymo suvestinėje pateikiamas naudotojui prieinamų serverių, monitorių ir neišspręstų incidentų skaičius.
+Serverių, monitorių ir incidentų sąrašai filtruojami ir pusplapiuojami. Iš objekto peržiūros galima pereiti prie susijusių objektų. Valdymo suvestinėje pateikiamas naudotojui prieinamų serverių, monitorių ir neišspręstų incidentų skaičius.
 
-Registruotas naudotojas gali atsijungti, nustatyti arba pakeisti slaptažodį, susieti arba atsieti Google ir GitHub paskyras, valdyti prieigos raktus, įjungti autentifikavimo programėlės kodus ir gauti atsarginius kodus. Sesija atnaujinama nereikalaujant prisijungti iš naujo. Pašalinus prisijungimo būdą, turi likti bent vienas kitas veikiantis būdas.
+Registruotas naudotojas gali atsijungti, nustatyti arba pakeisti slaptažodį, susieti arba atsieti Google ir GitHub paskyras, valdyti prieigos raktus, įjungti antro faktoriaus autentifikaciją ir gauti atsarginius kodus. Sesija atnaujinama nereikalaujant prisijungti iš naujo.
 
 ## 2. Sistemos architektūra
 
-Numatyta statinę React sąsają talpinti Cloudflare Pages platformoje. SparkedHost VPS serveryje veiks nginx, Go API ir PostgreSQL. Naršyklė naudos HTTPS, o nginx perduos API užklausas Go procesui.
+Statinė React sąsają talpinama Cloudflare Pages platformoje. 
+SparkedHost VPS serveryje veikia nginx, Go API ir PostgreSQL.
 
-<!-- Čia įterpiama autoriaus jau parengta UML diegimo diagrama. -->
+![2 Diegimo Diagrama](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/diagrams/deployment.jpg)
 
 ## 3. Naudotojo sąsajos projektas
 
-Toliau pateikti trys SVG maketai ir juos atitinkantys vietinėje programoje užfiksuoti ekranvaizdžiai. Sąsajos tekstai pateikti anglų kalba.
+Toliau pateikti trys SVG maketai ir juos atitinkantys įgyvendintos UI atitikmenys.
 
 ### 3.1. Serverių sąrašas
 
@@ -74,12 +81,32 @@ Dialoge išlaikyta numatyta laukų seka: būsena, pavadinimas, svarbumas ir apra
 
 Atskirame [api-spec.yaml](https://github.com/Linux123123/uptaris/blob/main/api-spec.yaml) faile API aprašyta OpenAPI 3.1 formatu. Pateiktos užklausų ir atsakymų schemos, autentifikavimo būdai, atsako kodai ir pavyzdžiai.
 
-[API apraše](API-Reference-lt-LT) kiekvienam metodui pateikta užklausa, atsakymas ir galimi atsako kodai. Aprašytos 45 programos operacijos su `/api/v1` prefiksu ir `/healthz` metodas. Prisijungimo pavyzdžiai apima tiek sėkmingą prisijungimą, tiek antrojo veiksnio laukimą. WebAuthn pavyzdžiuose pažymėtos naršyklės pateikiamos reikšmės.
+[API apraše](API-Reference-lt-LT) kiekvienam metodui pateikta užklausa, atsakymas ir galimi atsako kodai. Aprašytos visos 45 programos operacijos. Prisijungimo pavyzdžiai apima tiek sėkmingą prisijungimą, tiek antrojo veiksnio laukimą. WebAuthn pavyzdžiuose pažymėtos naršyklės pateikiamos reikšmės.
 
 ## 5. Išvados
 
-1. Serverio, monitoriaus ir incidento hierarchija susieja sutrikimą su konkrečia paslauga ir serveriu. Naudotojas gali pereiti nuo bendros suvestinės prie reikiamo incidento neieškodamas atskiruose sąrašuose.
-2. Rolės ir nuosavybės patikros atskiria peržiūros, priežiūros ir administravimo veiksmus. Operatorius valdo savo įrašus, o administratorius turi prieigą prie visų paskyrų išteklių.
-3. Filtruojamos ir puslapiuojamos lentelės bei atskiri veiksmų dialogai leidžia atlikti pagrindines duomenų tvarkymo užduotis. Trys palyginimai parodo, kaip maketai virto veikiančiais langais ir kur realizacija papildyta, pavyzdžiui, puslapio dydžio pasirinkimu.
-4. OpenAPI failas ir metodų pavyzdžiai aprašo tą pačią API, kurią naudoja sąsaja. Pagal juos galima parengti kito kliento užklausas ir apdoroti sėkmės atsakymus, įvesties klaidas bei prisijungimo etapus.
-5. Uptaris leidžia rankiniu būdu tvarkyti incidentus. Suvestinės remiasi įrašytomis būsenomis, todėl jų naudingumas priklauso nuo to, ar operatoriai atnaujina duomenis pasikeitus paslaugų būsenai.
+1. Naudojant REST API buvo atskirta sistemos serverio ir kliento dalis, todėl React aplikacija liko nepriklausoma nuo backend realizacijos, o tas pats API gali būti naudojamas ir kitų klientų ar integracijų.
+
+2. Go leido sukurti paprastą serverio aplikaciją, kuri lengvai kompiliuojama ir diegiama, o statinis tipizavimas sumažino dalį klaidų, kurios kitu atveju būtų pastebėtos tik vykdymo metu.
+
+3. Gin suteikė tik pagrindinius HTTP maršrutizavimo ir middleware mechanizmus, todėl projekte neatsirado daug nereikalingos karkaso abstrakcijos, tačiau aplikacijos sluoksnių, validacijos ir klaidų apdorojimo struktūrą reikėjo sukurti savarankiškai.
+
+4. React komponentų modelis leido greitai kurti ir pakartotinai naudoti vartotojo sąsajos elementus, todėl atskiri puslapiai ir funkcijos nereikalavo dubliuoti kodo.
+
+5. TanStack Router, Query, Form ir Table padengė beveik visas pagrindines frontendo duomenų valdymo, maršrutizavimo, formų ir lentelių problemas, o išsami dokumentacija ženkliai sumažino laiką, reikalingą šių funkcijų realizavimui.
+
+6. shadcn komponentai pagreitino vartotojo sąsajos kūrimą ir suteikė gerą bazinę komponentų struktūrą, tačiau jų pradinės temos ir komponentų dizainas išlieka lengvai atpažįstamas kaip shadcn ir sunkiai išsiskiria iš kitų panašiai sukurtų sistemų.
+
+7. JWT leido paprastai realizuoti autentifikuotas API užklausas be serverio pusėje saugomos kiekvienos prieigos žetono būsenos, tačiau vien JWT nesuteikia gero būdo iš karto panaikinti jau išduoto žetono galiojimą.
+
+8. Duomenų bazėje saugomos autentifikacijos sesijos padėjos ištaisyti JWT trūkumus, nes atsijungus ar panaikinus sesiją galima uždrausti toliau naudoti su ja susietus žetonus ir valdyti prisijungimus atskirai.
+
+9. PostgreSQL reliacinis modelis gerai atitinka Uptaris duomenų struktūrą, nes vartotojai, serveriai, monitoriai, incidentai ir autentifikacijos sesijos turi aiškius tarpusavio ryšius, kuriuos galima kontroliuoti pačios duomenų bazės apribojimais.
+
+10. Statinį React frontendą galima diegti nepriklausomai nuo Go API, todėl Cloudflare Pages leidžia atsisakyti atskiro serverio statiniams failams, automatizuoti diegimą ir laikyti frontendo infrastruktūrą paprastesnę.
+
+11. Atskiras frontend ir backend diegimas suteikia daugiau lankstumo, tačiau kartu atsiranda papildomos CORS, slapukų, domenų ir autentifikacijos konfigūracijos, kurių nebūtų monolitinėje aplikacijoje.
+
+12. Aiškus API maršrutų, handlerių, middleware, autentifikacijos ir duomenų sluoksnių atskyrimas sumažino tarpusavio priklausomybes ir padarė backend kodą lengviau plečiamą bei prižiūrimą.
+
+13. Didžiausia projekto sudėtingumo dalis buvo ne CRUD operacijos, o autentifikacija, autorizacija, sesijų valdymas, validacija, saugumo apribojimai ir korektiškas HTTP klaidų apdorojimas, todėl šioms dalims reikėjo skirti daugiau dėmesio nei pagrindinei logikai.
