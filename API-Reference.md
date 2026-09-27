@@ -2,7 +2,7 @@
 
 The 45 application operations use the `/api/v1` prefix. The database health endpoint `/healthz` is outside that prefix.
 
-[OpenAPI 3.1 — api-spec.yaml](https://github.com/Linux123123/uptaris/blob/main/api-spec.yaml)
+[doc.json](https://uptaris-api.linux123123.com/swagger/doc.json)
 
 Examples are illustrative. Replace `<access-jwt>`, cookies, OAuth codes and WebAuthn values with values from the corresponding sign-in flow. The browser creates the passkey cryptographic data.
 
@@ -30,7 +30,7 @@ Viewers read their own records, operators manage their own records, and administ
 | 500 | Unexpected internal failure. |
 | 503 | Database or required configuration unavailable. |
 
-Each operation lists its response codes below. Even read operations can return 413 or 415 when sent an invalid body. CORS can reject a request with an empty 403 response. Other error examples are included in `api-spec.yaml`.
+Each operation lists its response codes below. Even read operations can return 413 or 415 when sent an invalid body. CORS can reject a request with an empty 403 response. The following example shows the JSON error envelope.
 
 ```json
 {"error":{"code":"not_found","message":"resource not found"}}

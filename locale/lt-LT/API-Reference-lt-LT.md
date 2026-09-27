@@ -2,7 +2,7 @@
 
 45 programos operacijos naudoja prefiksą `/api/v1`. Duomenų bazės pasiekiamumo metodas `/healthz` yra už šio prefikso ribų.
 
-[OpenAPI 3.1 — api-spec.yaml](https://github.com/Linux123123/uptaris/blob/main/api-spec.yaml)
+[doc.json](https://uptaris-api.linux123123.com/swagger/doc.json)
 
 Pavyzdžiai iliustraciniai. `<access-jwt>`, slapukai, OAuth kodai ir WebAuthn reikšmės keičiami prisijungimo metu gautomis reikšmėmis. Prieigos raktų kriptografinius duomenis sukuria naršyklė. JSON laukų pavadinimai ir klaidų tekstai palikti tokie, kokius naudoja API.
 
@@ -30,7 +30,7 @@ Stebėtojas skaito savo duomenis, operatorius juos valdo, administratorius valdo
 | 500 | Netikėta vidinė klaida. |
 | 503 | Nepasiekiama duomenų bazė arba trūksta būtinos konfigūracijos. |
 
-Kiekvieno metodo kodai pateikti prie jo pavyzdžio. 413 ir 415 gali būti grąžinti ir skaitymo metodui, jei jam siunčiamas neleistinas turinys. CORS atmesta užklausa gali grąžinti 403 be JSON. Kitų klaidų pavyzdžiai pateikti `api-spec.yaml`.
+Kiekvieno metodo kodai pateikti prie jo pavyzdžio. 413 ir 415 gali būti grąžinti ir skaitymo metodui, jei jam siunčiamas neleistinas turinys. CORS atmesta užklausa gali grąžinti 403 be JSON. Toliau pateiktas JSON klaidos formato pavyzdys.
 
 ```json
 {"error":{"code":"not_found","message":"resource not found"}}
