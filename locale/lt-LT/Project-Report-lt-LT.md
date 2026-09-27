@@ -1,107 +1,85 @@
-# Projekto „Uptaris“ ataskaita
+# Projekto Uptaris ataskaita
 
 **Autorius:** Linas Aleksandravičius, IFF-3/2  
-**Modulis:** T120B165 Saityno taikomųjų programų projektavimas, Kauno technologijos universitetas  
-**Peržiūros data:** 2026 m. rugsėjo 26 d.
+**Modulis:** T120B165 Saityno taikomųjų programų projektavimas, Kauno technologijos universitetas
 
-Ataskaitoje aprašyta dabartinė realizacija ir trūkstama atsiskaitymo medžiaga. Peržiūrėti visi penki vietinio `reqs` katalogo dokumentai: `Kriterijai.txt`, `L0_Linas_Aleksandravicius.txt` ir `lab1.txt`–`lab3.txt`.
+## 1. Sprendžiamo uždavinio aprašymas
 
-## 1. Sprendžiamas uždavinys ir apimtis
+### 1.1. Sistemos paskirtis
 
-Infrastruktūros operatoriams reikia vienos vietos serverių inventoriui, paslaugų patikrų aprašams ir sutrikimams registruoti. „Uptaris“ sujungia šiuos įrašus serverio → monitoriaus → incidento hierarchija, pateikia viešą suvestinę ir valdymo sąsają prisijungusiems naudotojams.
+Uptaris skirta serverių duomenims, paslaugų patikrų aprašams ir incidentams tvarkyti vienoje vietoje. Operatorius gali pasirinkti serverį, peržiūrėti jo monitorius ir susijusių sutrikimų istoriją. Serverių ir monitorių būsenos atnaujinamos rankiniu būdu.
 
-Pradiniame apraše numatytos automatinės HTTP/TCP/ICMP patikros. Suderinta realizacijos apimtis yra rankinė: operatoriai sąsajoje keičia būsenas ir incidentus. Užduočių planuoklis, tinklo patikros ir automatinis incidentų išsprendimas neįtraukti. Vertinant pradinį aprašą, būtina atsižvelgti į šį aiškiai įvardytą pakeitimą.
+Trys pagrindiniai objektai sudaro hierarchiją: vienas serveris turi daug monitorių, o vienas monitorius – daug incidentų. Serverio įraše saugomas adresas, operacinė sistema ir būsena. Monitorius aprašo patikros tipą, tikslinį adresą, intervalą ir laukiamą rezultatą. Incidento įraše nurodomas sutrikimas, svarbumas, būsena, pradžios ir išsprendimo laikas.
 
-## 2. Funkciniai reikalavimai
+### 1.2. Funkciniai reikalavimai
 
-Lankytojai gali peržiūrėti viešą suvestinę, registruotis ir prisijungti. Stebėtojai gali skaityti savo inventorių, filtruoti ir puslapiuoti sąrašus bei peržiūrėti savo duomenų suvestinę. Operatoriai gali kurti, keisti ir šalinti savo išteklius. Administratoriai gali valdyti visų naudotojų išteklius, keisti roles ir šalinti naudotojus. Žr. [reikalavimus ir roles](Functional-Requirements-and-User-Roles-lt-LT).
-
-Kiekvienas dalykinės srities objektas turi kelis laukus. Serveris aprašo adresą ir operacinę sistemą, monitorius – tipą, tikslinį adresą, intervalą ir laukiamą rezultatą, incidentas – poveikį, svarbumą, būseną ir laikus. Trys objektai sujungti ryšiais „vienas su daug“; naudotojas nėra reikalaujamos grandinės dalis.
-
-## 3. Architektūra ir diegimas
-
-„React/Vite“ klientas yra statinis. „TanStack Router“ valdo navigaciją, „Query“ – serverio duomenų būseną, „Form“ – įvestį. „Go/Gin“ API tikrina užklausas ir prieigą bei naudoja GORM su „PostgreSQL“. Slaptažodžiams naudojamas „Argon2id“, autentifikacijai – pasirašyti JWT ir keičiami atnaujinimo slapukai. „Sentry“ yra pasirenkamas. Žr. [architektūrą](Architecture-lt-LT).
-
-| Diegimo vieta | Paskirtis |
+| Naudotojas | Galimi veiksmai |
 | --- | --- |
-| „Cloudflare Pages“ — `uptaris.linux123123.com` | Statinės sąsajos pateikimas per HTTPS |
-| „SparkedHost“ VPS — `uptaris-api.linux123123.com` | nginx HTTPS tarpinis serveris ir „Go“ API procesas |
-| „PostgreSQL“ VPS serveryje | Nuolatiniai programos įrašai ir sesijos |
+| Lankytojas | Peržiūrėti viešą suvestinę, užsiregistruoti ir prisijungti. |
+| Stebėtojas | Peržiūrėti savo serverius, monitorius, incidentus ir suvestinę. |
+| Operatorius | Kurti, peržiūrėti, redaguoti ir šalinti savo serverius, monitorius bei incidentus. |
+| Administratorius | Valdyti visus išteklius, peržiūrėti naudotojus, keisti jų roles ir šalinti paskyras. |
 
-**Diegimo diagrama:** autorius čia įterps jau parengtą UML diegimo diagramą. Ji turi atitikti naršyklę, talpinimo mazgus, nginx, „Go“ procesą, „PostgreSQL“ ir jų ryšius. Šioje ataskaitoje nauja diagrama nepateikiama.
+Serverių, monitorių ir incidentų sąrašai filtruojami ir skaidomi į puslapius. Iš objekto peržiūros galima pereiti prie susijusių objektų. Valdymo suvestinėje pateikiamas naudotojui prieinamų serverių, monitorių ir neišspręstų incidentų skaičius.
 
-Tarnybos ir tarpinio serverio konfigūracija tvarkoma už kodo saugyklos ribų. Publikavimas ir sėkmingos užklausos numatytais viešais adresais dar nepatikrinti. Komandos paliktos [diegimo](https://github.com/Linux123123/uptaris/blob/main/docs/build.md), [kūrimo](https://github.com/Linux123123/uptaris/blob/main/docs/development.md) ir [testavimo](https://github.com/Linux123123/uptaris/blob/main/docs/testing.md) instrukcijose.
+Registruotas naudotojas gali atsijungti, nustatyti arba pakeisti slaptažodį, susieti arba atsieti Google ir GitHub paskyras, valdyti prieigos raktus, įjungti autentifikavimo programėlės kodus ir gauti atsarginius kodus. Sesija atnaujinama nereikalaujant prisijungti iš naujo. Pašalinus prisijungimo būdą, turi likti bent vienas kitas veikiantis būdas.
 
-## 4. Naudotojo sąsajos projektas
+## 2. Sistemos architektūra
 
-[Visi 21 sąsajos maketas](https://github.com/Linux123123/uptaris/wiki/Wireframes) apima puslapius, kūrimo ir redagavimo formas, informacijos dialogus bei šalinimo patvirtinimus. Visų maketų sąsajos tekstas pateiktas anglų kalba.
+Numatyta statinę React sąsają talpinti Cloudflare Pages platformoje. SparkedHost VPS serveryje veiks nginx, Go API ir PostgreSQL. Naršyklė naudos HTTPS, o nginx perduos API užklausas Go procesui.
 
-Sąsajoje naudojama tamsiai mėlyna paletė, „Geist Variable“ šriftas, SVG piktogramos ir prisitaikantis tinklelis. Vieša navigacija kompiuteryje yra horizontali, mobiliajame ekrane pakeičiama meniu mygtuku. Prisijungusio naudotojo sąsaja turi suskleidžiamą šoninį meniu. Formose naudojami teksto laukai, teksto sritys, pasirinkimų sąrašai ir skaitinės įvesties valdikliai. Kūrimo, keitimo ir šalinimo operacijos pateikiamos dialoguose; validacija, įkėlimo būsenos ir pranešimai teikia grįžtamąjį ryšį.
+<!-- Čia įterpiama autoriaus jau parengta UML diegimo diagrama. -->
 
-Kiekvienas savas komponentas yra atskirame faile. Generuotų „shadcn“ sudėtinių komponentų struktūra išlaikyta. Informacijos kortelės, filtrai, šalinimo dialogai, formų pasirinkimai ir podėlio atnaujinimas naudojami pakartotinai.
+## 3. Naudotojo sąsajos projektas
 
-### 4.1 Viešo būsenos puslapio maketas
+Toliau pateikti trys SVG maketai ir juos atitinkantys vietinėje programoje užfiksuoti ekranvaizdžiai. Sąsajos tekstai pateikti anglų kalba.
 
-Viešas puslapis pateikia skaičius neatskleisdamas serverių adresų ar savininkų. Siaurame ekrane rodiklių kortelės išdėstomos viename stulpelyje.
+### 3.1. Serverių sąrašas
 
-![Viešo būsenos puslapio maketas](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/wireframes/public-status.svg)
+Būsenų filtrai, serverių lentelė ir pridėjimo mygtukas išliko numatytose vietose. Realizacijoje papildomai galima pasirinkti, kiek eilučių rodyti viename puslapyje.
 
-### 4.2 Serverio ir monitorių maketas
+**Maketas**
 
-Serverio informacija grupuojama virš monitorių lentelės. Tipo ir būsenos filtrai bei puslapiavimas leidžia pasiekti visus monitorius, taip pat daugiau nei 100 įrašų turintį inventorių.
+![3.1. Serverių sąrašas — maketas](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/wireframes/servers.svg)
 
-![Serverio monitorių maketas](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/wireframes/server-monitors.svg)
+**Realizacija**
 
-### 4.3 Incidento formos maketas
+![3.1. Serverių sąrašas — realizacija](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/screenshots/report-servers.png)
 
-Incidento dialoge grupuojami būsena, pavadinimas, svarbumas ir aprašymas. Įvestys susietos su etiketėmis ir klaidų pranešimais; saugojimo metu pateikimo mygtukas išjungiamas.
+### 3.2. Serverio monitoriai
 
-![Incidento dialogo maketas](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/wireframes/incident-dialog.svg)
+Serverio duomenys pateikiami virš monitorių lentelės. Realizacijoje tipo ir būsenos filtrai perkelti į lentelės antraštę, šalia pridėjimo mygtuko.
 
-SVG maketai atvaizduoti ir patikrinti.
+**Maketas**
 
-### 4.4 Tikrieji sąsajos ekranvaizdžiai
+![3.2. Serverio monitoriai — maketas](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/wireframes/server-monitors.svg)
 
-[Visi 24 ekranvaizdžiai](Screenshots-lt-LT) užfiksuoti vietinėje programoje 2026-09-26 naudojant produkcinį sąsajos rinkinį. Jie apima puslapius, formas, informacijos ir šalinimo dialogus bei mobiliąją navigaciją. Sąsajos tekstas anglų kalba.
+**Realizacija**
 
-![Vieša būsena](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/screenshots/public-status.png)
+![3.2. Serverio monitoriai — realizacija](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/screenshots/report-server-monitors.png)
 
-![Serverio monitoriai](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/screenshots/server-monitors.png)
+### 3.3. Incidento kūrimas
 
-![Incidento kūrimas](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/screenshots/add-incident.png)
+Dialoge išlaikyta numatyta laukų seka: būsena, pavadinimas, svarbumas ir aprašymas. Saugojimo ir uždarymo mygtukai pateikti po forma.
 
-![Mobilioji navigacija](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/screenshots/mobile-navigation.png)
+**Maketas**
 
-## 5. API ir patikra
+![3.3. Incidento kūrimas — maketas](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/wireframes/incident-dialog.svg)
 
-API turi 26 programos operacijas, tarp jų – 15 dalykinės srities CRUD ir sąrašų gavimo operacijų. Keliai išlaiko tėvinių ir antrinių objektų apimtį. Sąrašai turi puslapiavimą ir hipermedijos nuorodas, o valdymo suvestinė jungia kelių esybių skaičius. [API apraše](API-Reference-lt-LT) pateiktos nuorodos į sugeneruotas „OpenAPI“ schemas, užklausų pavyzdžius ir atsakymų kodus.
+**Realizacija**
 
-Po paketų pertvarkymo patikrintos visos 26 API operacijos vietiniame API procese: atsakymų kodai atitiko laukiamus, o laikini įrašai buvo pašalinti. Papildomai patikrintos rolės, nuosavybė, validacijos atmetimas be įrašo pakeitimų, antrinių objektų šalinimas, sesijų atšaukimas ir 36 lygiagrečių PATCH užklausų poros. OpenAPI operacijų sutartys išliko tokios pačios, pasikeitė tik schemų paketų vardai. Saugyklos [testavimo instrukcija](https://github.com/Linux123123/uptaris/blob/main/docs/testing.md) aprašo rankinį tikrinimą per „Swagger UI“. Tai nepatvirtina viešo diegimo.
+![3.3. Incidento kūrimas — realizacija](https://raw.githubusercontent.com/wiki/Linux123123/uptaris/assets/screenshots/report-add-incident.png)
 
-| Reikalavimų grupė | Įrodymai ir rezultatas |
-| --- | --- |
-| Trys objektai, visas CRUD ir sąrašai, hierarchija | Modeliai, migracijos, hierarchiniai apdorojimo metodai, rankinio tikrinimo instrukcija |
-| Puslapiavimas, filtrai, hipermedija, sudėtinis išteklius | Bendros užklausų funkcijos, nuorodos, suvestinė; pridėti monitorių sąsajos filtrai ir puslapiavimas |
-| Prasmingi duomenys | Tuščioje bazėje pradinių duomenų komanda sukuria bent po penkis serverius, monitorius ir incidentus |
-| Greita API demonstracija ir „OpenAPI“ | Swagger UI, 26 operacijų tikrinimo eiga, sugeneruotos schemos ir pavyzdžiai |
-| Registracija, prisijungimas, atsijungimas, JWT, atnaujinimas, rolės ir nuosavybė | Auth paketas; peržiūros metu sesijų, rolių ir nuosavybės patikros sėkmingos |
-| Sąsajos CRUD, prisitaikymas, piktogramos, paveikslai, šriftas, animacija, dialogai | Realizuoti komponentai ir stiliai; užfiksuoti ir peržiūrėti kompiuterio bei mobilieji vaizdai |
-| Viešas sąsajos ir API talpinimas | Aprašytos diegimo instrukcijos; publikavimas ir viešų adresų patikra dar reikalingi |
-| Ataskaita ir trys maketai | Ši ataskaita ir 21 redaguojamas SVG maketas anglų kalba |
-| UML diegimo diagrama | Laukiama autoriaus turimos diagramos įterpimo |
-| Tikrieji sąsajos ekranvaizdžiai | 24 naršyklės ekranvaizdžiai galerijoje |
-| Automatinės patikros iš pradinio aprašo | Aiškiai atsisakyta pagal suderintą rankinę apimtį |
+## 4. API specifikacija
 
-Automatinės patikros apima „TypeScript“, ESLint, formatavimą, produkcinį surinkimą, „Go“ vet, staticcheck ir priklausomybių pažeidžiamumų tikrinimą. Saugykloje nėra „Go“ testų failų, naršyklės testų rinkinio ar „Postman“ rinkinio. API elgsena tikrinama rankiniu būdu pagal testavimo instrukciją. Vienkartinės peržiūros patikros nepakeičia nuolatinio regresinių testų rinkinio.
+Atskirame [api-spec.yaml](https://github.com/Linux123123/uptaris/blob/main/api-spec.yaml) faile API aprašyta OpenAPI 3.1 formatu. Pateiktos užklausų ir atsakymų schemos, autentifikavimo būdai, atsako kodai ir pavyzdžiai.
 
-## 6. Išvados
+[API apraše](API-Reference-lt-LT) kiekvienam metodui pateikta užklausa, atsakymas ir galimi atsako kodai. Aprašytos 45 programos operacijos su `/api/v1` prefiksu ir `/healthz` metodas. Prisijungimo pavyzdžiai apima tiek sėkmingą prisijungimą, tiek antrojo veiksnio laukimą. WebAuthn pavyzdžiuose pažymėtos naršyklės pateikiamos reikšmės.
 
-1. Objektų hierarchija leidžia susieti kiekvieną monitorių ir incidentą su serveriu bei aiškiai apibrėžia API prieigos patikras.
-2. Bendri sąsajos ir užklausų komponentai mažina pasikartojantį kodą; monitorių filtrai ir puslapiavimas pašalina ankstesnę 100 įrašų sąsajos ribą.
-3. Sesijų tikrinimas ir atnaujinimo žetonų keitimas leidžia išlaikyti prisijungimą bei atšaukti prieigą atsijungus arba administratoriui pakeitus paskyrą.
-4. Programa skirta rankiniams operaciniams įrašams. Automatinis pasiekiamumo matavimas neįtrauktas, todėl įrašyta būsena nėra atliktos tinklo patikros įrodymas.
-5. Diegimo instrukcijos ir dvikalbė dokumentacija padeda užbaigti perdavimą. Viešas talpinimas ir autoriaus diegimo diagramos įterpimas dar būtini prieš teigiant, kad visa atsiskaitymo medžiaga parengta.
+## 5. Išvados
 
----
-
-[Pradžia](Home-lt-LT) · [Architektūra](Architecture-lt-LT) · [API aprašas](API-Reference-lt-LT) · [English](Project-Report)
+1. Serverio, monitoriaus ir incidento hierarchija susieja sutrikimą su konkrečia paslauga ir serveriu. Naudotojas gali pereiti nuo bendros suvestinės prie reikiamo incidento neieškodamas atskiruose sąrašuose.
+2. Rolės ir nuosavybės patikros atskiria peržiūros, priežiūros ir administravimo veiksmus. Operatorius valdo savo įrašus, o administratorius turi prieigą prie visų paskyrų išteklių.
+3. Filtruojamos ir puslapiuojamos lentelės bei atskiri veiksmų dialogai leidžia atlikti pagrindines duomenų tvarkymo užduotis. Trys palyginimai parodo, kaip maketai virto veikiančiais langais ir kur realizacija papildyta, pavyzdžiui, puslapio dydžio pasirinkimu.
+4. OpenAPI failas ir metodų pavyzdžiai aprašo tą pačią API, kurią naudoja sąsaja. Pagal juos galima parengti kito kliento užklausas ir apdoroti sėkmės atsakymus, įvesties klaidas bei prisijungimo etapus.
+5. Uptaris leidžia rankiniu būdu tvarkyti incidentus. Suvestinės remiasi įrašytomis būsenomis, todėl jų naudingumas priklauso nuo to, ar operatoriai atnaujina duomenis pasikeitus paslaugų būsenai.

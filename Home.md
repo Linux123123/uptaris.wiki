@@ -6,7 +6,6 @@ Documentation for Uptaris, an infrastructure monitoring application. Select a la
 
 - [Functional Requirements and User Roles](Functional-Requirements-and-User-Roles)
 
-- [Architecture](https://github.com/Linux123123/uptaris/wiki/Architecture)
 - [API reference](https://github.com/Linux123123/uptaris/wiki/API-Reference)
 - [Project report](https://github.com/Linux123123/uptaris/wiki/Project-Report)
 - [Wireframes](https://github.com/Linux123123/uptaris/wiki/Wireframes)

@@ -2,7 +2,7 @@
 
 24 actual browser captures from the local app on 2026-09-26, using the production frontend build and running API. UI text is English. Desktop viewport: 1440 × 1000; mobile: 390 × 844. Pages use full-page captures; mobile overlays use viewport captures. Authenticated views use the demo administrator account. Forms and delete confirmations were opened without submitting changes.
 
-[English](Screenshots) · [Lietuviškai](Screenshots-lt-LT)
+[English](Screenshots) · [Lietuviškai](Screenshots)
 
 ## Pages
 
