@@ -79,7 +79,9 @@ Dialoge išlaikyta numatyta laukų seka: būsena, pavadinimas, svarbumas ir apra
 
 ## 4. API specifikacija
 
-Atskirame [api-spec.yaml](https://github.com/Linux123123/uptaris/blob/main/api-spec.yaml) faile API aprašyta OpenAPI 3.1 formatu. Pateiktos užklausų ir atsakymų schemos, autentifikavimo būdai, atsako kodai ir pavyzdžiai.
+Atskirame [doc.json](https://uptaris-api.linux123123.com/swagger/doc.json) faile API aprašyta OpenAPI 3.1 formatu. Pateiktos užklausų ir atsakymų schemos, autentifikavimo būdai, atsako kodai ir pavyzdžiai.
+
+Yra implementuota [Swagger UI](https://uptaris-api.linux123123.com/swagger) testuoti užklausas.
 
 [API apraše](API-Reference-lt-LT) kiekvienam metodui pateikta užklausa, atsakymas ir galimi atsako kodai. Aprašytos visos 45 programos operacijos. Prisijungimo pavyzdžiai apima tiek sėkmingą prisijungimą, tiek antrojo veiksnio laukimą. WebAuthn pavyzdžiuose pažymėtos naršyklės pateikiamos reikšmės.
 
