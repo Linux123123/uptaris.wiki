@@ -77,7 +77,7 @@ The dialog keeps the planned field order: state, title, severity, and descriptio
 
 ## 4. API specification
 
-The separate [api-spec.yaml](https://github.com/Linux123123/uptaris/blob/main/api-spec.yaml) file describes the API in OpenAPI 3.1 format. It contains request and response schemas, authentication methods, response codes, and examples.
+The separate [doc.json](https://uptaris-api.linux123123.com/swagger/doc.json) file describes the API in OpenAPI 3.1 format. It contains request and response schemas, authentication methods, response codes, and examples.
 
 The [API reference](API-Reference) gives a request, response, and possible response codes for each method. It covers all 45 application operations. Sign-in examples show both a completed sign-in and one awaiting a second factor. WebAuthn examples mark the values supplied by the browser.
 
